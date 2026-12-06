@@ -1,0 +1,104 @@
+
+package com.student.entity;
+
+import java.time.LocalDate;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+
+@Entity
+@Table(name = "student_marks")
+public class StudentMark {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "studentid")
+    private Integer markId;
+
+    @NotBlank(message = "USN is required")
+    @Pattern(
+        regexp = "^[A-Za-z0-9]+$",
+        message = "USN must contain only letters and numbers"
+    )
+    @Column(name = "usn", nullable = false, length = 20)
+    private String usn;
+
+    @NotBlank(message = "Student name is required")
+    @Pattern(
+        regexp = "^[A-Za-z ]+$",
+        message = "Student name can contain only English letters and spaces"
+    )
+    @Column(name = "student_name", nullable = false, length = 80)
+    private String studentName;
+
+    @NotBlank(message = "Please select a subject")
+    @Column(name = "subject", nullable = false, length = 60)
+    private String subject;
+
+    @NotNull(message = "Marks are required")
+    @Min(value = 0, message = "Marks must be at least 0")
+    @Max(value = 100, message = "Marks cannot be greater than 100")
+    @Column(name = "marks", nullable = false)
+    private Integer marks;
+
+    @NotNull(message = "Exam date is required")
+    @Column(name = "exam_date", nullable = false)
+    private LocalDate examDate;
+
+    public StudentMark() {
+    }
+
+    public Integer getMarkId() {
+        return markId;
+    }
+
+    public void setMarkId(Integer markId) {
+        this.markId = markId;
+    }
+
+    public String getUsn() {
+        return usn;
+    }
+
+    public void setUsn(String usn) {
+        this.usn = usn == null ? null : usn.trim();
+    }
+
+    public String getStudentName() {
+        return studentName;
+    }
+
+    public void setStudentName(String studentName) {
+        this.studentName = studentName == null
+                ? null
+                : studentName.trim().replaceAll("\\s+", " ");
+    }
+
+    public String getSubject() {
+        return subject;
+    }
+
+    public void setSubject(String subject) {
+        this.subject = subject == null ? null : subject.trim();
+    }
+
+    public Integer getMarks() {
+        return marks;
+    }
+
+    public void setMarks(Integer marks) {
+        this.marks = marks;
+    }
+
+    public LocalDate getExamDate() {
+        return examDate;
+    }
+
+    public void setExamDate(LocalDate examDate) {
+        this.examDate = examDate;
+    }
+}

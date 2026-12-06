@@ -1,0 +1,189 @@
+
+:root {
+    --navy: #405f82;
+    --blue: #147fc1;
+    --green: #43b65e;
+    --red: #df514d;
+    --light-bg: #f3f5f9;
+    --text-color: #293747;
+    --border-color: #e2e7ee;
+}
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--light-bg);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Navigation bar */
+.app-navbar {
+    background: var(--navy);
+}
+
+.navbar-brand {
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+/* Main container */
+main.container {
+    max-width: 1250px;
+    padding-top: 25px;
+    padding-bottom: 30px;
+}
+
+/* Panels */
+.panel {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 2px 9px rgba(30, 50, 70, 0.05);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.panel-title {
+    padding: 14px 16px;
+    margin: 0;
+    border-bottom: 1px solid #e7ebf0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.panel-body {
+    padding: 18px;
+}
+
+/* Form labels */
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #34465a;
+}
+
+/* Form fields */
+.form-control,
+.form-select {
+    border: 1px solid #ced6e0;
+    border-radius: 6px;
+    min-height: 38px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 0.2rem rgba(20, 127, 193, 0.15);
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.btn-primary:hover {
+    background: #106ca5;
+    border-color: #106ca5;
+}
+
+.btn-success {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.btn-danger {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+/* Table */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: #f7f9fc;
+    color: #34465a;
+    white-space: nowrap;
+    font-size: 0.88rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.table td {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background: #f5f8fc;
+}
+
+/* Edit and Delete buttons */
+.action-btn {
+    padding: 6px 10px;
+    font-size: 15px;
+    border-radius: 5px;
+    margin: 2px;
+    line-height: 1.2;
+}
+
+.action-btn i {
+    font-size: 16px;
+    vertical-align: middle;
+}
+
+.btn-outline-primary.action-btn:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
+.btn-outline-danger.action-btn:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+/* Search and report fields */
+.report-section {
+    margin-bottom: 15px;
+}
+
+/* Mobile screen */
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    main.container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .panel-body {
+        padding: 12px;
+    }
+
+    .table td,
+    .table thead th {
+        font-size: 0.8rem;
+    }
+
+    .action-btn {
+        padding: 5px 8px;
+    }
+}
